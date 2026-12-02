@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicita en línea el préstamo de un libro o un juego de la Ludobiblioteca de Babahoyo.">
+    <link rel="icon" href="image/libro.webp" type="image/webp">
+    <title>Solicitar un préstamo | Ludobiblioteca de Babahoyo</title>
+</head>
+<body>
+    <header>
+        <img src="image/libro.webp" alt="" width="48" height="48">
+        <p><a href="index.html">Ludobiblioteca de Babahoyo</a></p>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#actividades">Actividades</a></li>
+                <li><a href="index.html#ubicacion">Ubicación</a></li>
+                <li><a href="tramite.html" aria-current="page">Solicitar un préstamo</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Solicitar el préstamo de un libro o un juego</h1>
+        <p>Llena este formulario para pedir prestado un libro o un juego. Después lo retiras en la Ludobiblioteca, dentro de la Casa de la Cultura Núcleo de Los Ríos</p>
+        <p>Los campos marcados con <strong>(obligatorio)</strong> se deben llenar. Los demás son opcionales</p>
+
+        <form action="confirmacion.html" method="post">
+            <fieldset>
+                <legend>Tus datos</legend>
+
+                <p>
+                    <label for="nombre">Nombres (obligatorio)</label><br>
+                    <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="80"
+                        autocomplete="given-name"
+                        title="Escribe tus nombres como aparecen en tu cédula, por ejemplo: María José.">
+                </p>
+                <p>
+                    <label for="apellido">Apellidos (obligatorio)</label><br>
+                    <input type="text" id="apellido" name="apellido" required minlength="2" maxlength="80"
+                        autocomplete="family-name"
+                        title="Escribe tus apellidos como aparecen en tu cédula, por ejemplo: Pérez Gómez.">
+                </p>
+
+                <p>
+                    <label for="cedula">Número de cédula (obligatorio)</label><br>
+                    <input type="text" id="cedula" name="cedula" required minlength="10" maxlength="10"
+                        pattern="[0-9]{10}" inputmode="numeric" autocomplete="off"
+                        aria-describedby="ayuda-cedula"
+                        title="La cédula tiene 10 números, sin guiones ni espacios. Ejemplo: 1203456789.">
+                    <br><small id="ayuda-cedula">10 números, sin guiones. Ejemplo: 1203456789</small>
+                </p>
+
+                <p>
+                    <label for="celular">Número de celular, empieza con 09 (obligatorio)</label><br>
+                    <input type="tel" id="celular" name="celular" required minlength="10" maxlength="10"
+                        pattern="09[0-9]{8}" inputmode="tel" autocomplete="tel"
+                        aria-describedby="ayuda-celular"
+                        title="El celular empieza con 09 y tiene 10 números en total. Ejemplo: 0991234567.">
+                    <br><small id="ayuda-celular">Empieza con 09 y tiene 10 números. Ejemplo: 0991234567</small>
+                </p>
+
+                <p>
+                    <label for="correo">Correo electrónico (opcional)</label><br>
+                    <input type="email" id="correo" name="correo" maxlength="100"
+                        autocomplete="email" inputmode="email"
+                        aria-describedby="ayuda-correo"
+                        title="Escribe un correo con @, por ejemplo: maria@gmail.com.">
+                    <br><small id="ayuda-correo">Solo si quieres recibir la confirmación por correo.</small>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Lo que quieres pedir prestado</legend>
+
+                <fieldset>
+                    <legend>¿Qué quieres pedir? (obligatorio)</legend>
+                    <p>
+                        <input type="radio" id="tipo-libro" name="tipo" value="libro" required>
+                        <label for="tipo-libro">Un libro</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="tipo-juego" name="tipo" value="juego">
+                        <label for="tipo-juego">Un juego</label>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <label for="material">Elige el libro o el juego (obligatorio)</label><br>
+                    <select id="material" name="material" required>
+                        <option value="">Elige una opción</option>
+                        <optgroup label="Libros">
+                            <option value="cuentos-infantiles">Cuentos infantiles</option>
+                            <option value="libros-colorear">Libros para colorear</option>
+                            <option value="leyendas-ecuador">Leyendas del Ecuador</option>
+                        </optgroup>
+                        <optgroup label="Juegos">
+                            <option value="rompecabezas">Rompecabezas</option>
+                            <option value="juego-memoria">Juego de memoria</option>
+                            <option value="juego-mesa">Juego de mesa</option>
+                        </optgroup>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="fecha">¿Qué día vienes a retirarlo? (obligatorio)</label><br>
+                    <input type="date" id="fecha" name="fecha" required
+                        min="2026-12-02" max="2027-01-31"
+                        aria-describedby="ayuda-fecha"
+                        title="Elige un día entre el 2 de diciembre de 2026 y el 31 de enero de 2027.">
+                    <br><small id="ayuda-fecha">Elige un día entre el 2 de diciembre de 2026 y el 31 de enero de 2027.</small>
+                </p>
+
+                <p>
+                    <label for="dias">¿Cuántos días lo necesitas? (obligatorio)</label><br>
+                    <input type="number" id="dias" name="dias" required min="1" max="7" step="1" value="3"
+                        inputmode="numeric" aria-describedby="ayuda-dias"
+                        title="Puedes pedirlo de 1 a 7 días.">
+                    <br><small id="ayuda-dias">De 1 a 7 días.</small>
+                </p>
+
+                <p>
+                    <label for="comentario">¿Algo más que debamos saber? (opcional)</label><br>
+                    <textarea id="comentario" name="comentario" rows="4" cols="40" maxlength="300"
+                        aria-describedby="ayuda-comentario"></textarea>
+                    <br><small id="ayuda-comentario">Por ejemplo, la edad del niño o niña para recomendar algo adecuado. Máximo 300 letras.</small>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Uso de tus datos</legend>
+                <p>Usaremos tu nombre, cédula y celular solo para registrar este préstamo y avisarte cuando esté listo. No los compartiremos con nadie, según la Ley Orgánica de Protección de Datos Personales del Ecuador. Puedes pedir que los borremos en cualquier momento.</p>
+                <p>
+                    <input type="checkbox" id="consentimiento" name="consentimiento" value="acepto" required
+                        title="Para enviar la solicitud debes marcar esta casilla.">
+                    <label for="consentimiento">Acepto que la Ludobiblioteca use mis datos para este préstamo (obligatorio)</label>
+                </p>
+            </fieldset>
+
+            <p>
+                <button type="submit">Enviar solicitud</button>
+            </p>
+        </form>
+    </main>
+
+    <footer>
+        <address>
+            Ludobiblioteca de Babahoyo, Casa de la Cultura Núcleo de Los Ríos<br>
+            General Barona y 9 de Noviembre, Babahoyo<br>
+            Teléfono: <a href="tel:+59352020364">(05) 202-0364</a><br>
+            Correo: <a href="mailto:Fernando.munoz@casadelacultura.gob.ec">Fernando.munoz@casadelacultura.gob.ec</a>
+        </address>
+    </footer>
+</body>
+</html>
